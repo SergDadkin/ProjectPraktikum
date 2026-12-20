@@ -1,0 +1,46 @@
+
+rules_version: "v0.1"
+
+fast_to_order:
+  threshold_sec: 90
+  normal_reference_min: 4
+
+fast_checkout:
+  threshold_sec: 35
+  normal_reference_min: 1
+
+shallow_browsing:
+  max_product_views: 2
+  max_search_queries: 1
+
+repeated_payment:
+  min_attempts: 2
+
+device_region_mismatch: {}
+
+large_qty:
+  multiplier: 4
+
+low_buyer_diversity:
+  min_orders_60m: 8
+  max_unique_ratio: 0.70
+
+honest_spike:
+  min_orders_multiplier: 5
+  min_unique_ratio: 0.80
+
+score_thresholds:
+  low_max: 39
+  medium_max: 69
+
+large_qty_max_level_without_other_signals: "medium"
+
+borderline:
+  score_margin: 5
+  extra:
+    - "scenario==borderline_spike_mixed and session looks normal"
+    - "fast_buyer_like and weak_signal_only"
+
+hybrid_weights:
+  rules: 0.6
+  ml: 0.4
